@@ -1,7 +1,7 @@
 (list
   (channel
     (name 'guix)
-    (url "https://git.guix.gnu.org/guix.git")
+    (url "https://codeberg.org/guix/guix.git")
     (branch "master")
     (introduction
       (make-channel-introduction
@@ -40,7 +40,7 @@
     (name 'panther)
     (url "https://codeberg.org/gofranz/panther")
     (branch "master")
-    (commit "9bd0fc2b513dd4a9826b06a3f353770ff9acabcb")
+    (commit "6d3c6f685f35b1c09acda60a06662b9eb87d5440")
     (introduction
       (make-channel-introduction
         "54b4056ac571611892c743b65f4c47dc298c49da"
