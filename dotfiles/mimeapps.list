@@ -1,0 +1,13 @@
+[Default Applications]
+x-scheme-handler/http=com.brave.Origin.desktop
+x-scheme-handler/https=com.brave.Origin.desktop
+x-scheme-handler/chromium=com.brave.Origin.desktop
+text/html=com.brave.Origin.desktop
+application/xhtml+xml=com.brave.Origin.desktop
+x-scheme-handler/tg=userapp-Telegram Desktop-7O5JU3.desktop
+x-scheme-handler/tonsite=userapp-Telegram Desktop-N41JU3.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+
+[Added Associations]
+x-scheme-handler/tg=userapp-Telegram Desktop-7O5JU3.desktop;
+x-scheme-handler/tonsite=userapp-Telegram Desktop-N41JU3.desktop;

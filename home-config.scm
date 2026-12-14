@@ -145,6 +145,7 @@
              ("porter/porter.ini" ,%porter-config)
              ("fresh/config.json" ,(local-file "dotfiles/fresh/config.json"))
              ("git/config" ,(local-file "dotfiles/git/config"))
+             ("mimeapps.list" ,(local-file "dotfiles/mimeapps.list"))
              ("kanshi/config" ,(local-file "dotfiles/kanshi/config"))
              ("i3status-rust/config.toml"
                ,(local-file "dotfiles/i3status-rust/config.toml"))
