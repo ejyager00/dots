@@ -112,6 +112,12 @@
         "claude-code"
         "ccburn"           ; usage-limit TUI (ejyager00 channel)
 
+        ;; Coding agents
+        "codex"            ; panther channel
+        "antigravity"      ; panther channel
+        "muse-code"        ; ejyager00 channel
+        "herdr"            ; agent multiplexer (ejyager00 channel)
+
         ;; Terminal emulators
         "ghostty"
 
