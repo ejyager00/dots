@@ -114,7 +114,7 @@
 
         ;; Coding agents
         "codex"            ; panther channel
-        "antigravity"      ; panther channel
+        "antigravity-cli"  ; agy (ejyager00 channel)
         "muse-code"        ; ejyager00 channel
         "herdr"            ; agent multiplexer (ejyager00 channel)
 
