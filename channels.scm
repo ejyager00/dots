@@ -30,7 +30,7 @@
     (name 'saayix)
     (url "https://codeberg.org/look/saayix")
     (branch "main")
-    (commit "35b12cebcec341313cfa5a76b525378fcc342707")
+    (commit "20b51c59b647bf5e1b896b31e96ad53d7ae6a2c6")
     (introduction
       (make-channel-introduction
         "12540f593092e9a177eb8a974a57bb4892327752"
@@ -40,7 +40,7 @@
     (name 'panther)
     (url "https://codeberg.org/gofranz/panther")
     (branch "master")
-    (commit "6d3c6f685f35b1c09acda60a06662b9eb87d5440")
+    (commit "e0e3dd00d7f24f7f348ba814861b4e05ad7dfc19")
     (introduction
       (make-channel-introduction
         "54b4056ac571611892c743b65f4c47dc298c49da"
