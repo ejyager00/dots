@@ -117,6 +117,7 @@
         "antigravity-cli"  ; agy (ejyager00 channel)
         "muse-code"        ; ejyager00 channel
         "herdr"            ; agent multiplexer (ejyager00 channel)
+        "t3code"           ; t3 web GUI server (ejyager00 channel)
 
         ;; Terminal emulators
         "ghostty"
