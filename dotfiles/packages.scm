@@ -98,7 +98,10 @@
     (list (list %jdk "jdk")
           %prismlauncher
           %brave-origin
-          %eww)
+          %eww
+          ;; By variable: panther (kept for tailscale) also has a "codex"
+          ;; at the same version, but only the bare binary.
+          (@ (ejyager00 packages agents) codex))
     (specifications->packages
       (list
         ;; Browsers (brave-origin-bin: see %brave-origin above)
@@ -112,8 +115,7 @@
         "claude-code"
         "ccburn"           ; usage-limit TUI (ejyager00 channel)
 
-        ;; Coding agents
-        "codex"            ; panther channel
+        ;; Coding agents (codex: see %home-packages above)
         "antigravity-cli"  ; agy (ejyager00 channel)
         "muse-code"        ; ejyager00 channel
         "herdr"            ; agent multiplexer (ejyager00 channel)
