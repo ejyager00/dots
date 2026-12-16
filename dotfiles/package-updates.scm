@@ -2,8 +2,10 @@
 !#
 ;;; Report upstream updates for the packages defined in the personal channel.
 ;;; Usage: package-updates [-v] [CHANNEL-DIR]   (default: ~/.guix-channel/guix)
-;;; Packages with a working `guix refresh' updater go through it; the rest are
-;;; checked against their upstream release feeds in %custom-checks below.
+;;; Everything goes through `guix refresh'; %custom-checks below is a fallback
+;;; for packages it cannot check.  The channel's own updaters, in
+;;; (guix import ejyager00), only load from a pulled channel, not via -L, so
+;;; the fallback covers them until then.
 ;;; -v also prints guix refresh's raw output.
 
 (use-modules (ice-9 format)
@@ -99,10 +101,13 @@ failure."
    (lambda (line)
      (match (map string-trim-both (string-split line #\tab))
        ((name version _ location)
-        (and (file-exists?
-              (string-append channel-dir "/"
-                             (car (string-split location #\:))))
-             (cons name version)))
+        ;; Locations are relative to the load path, or absolute when the
+        ;; file differs from the pulled channel's copy.
+        (let ((file (car (string-split location #\:))))
+          (and (if (absolute-file-name? file)
+                   (string-prefix? (string-append channel-dir "/") file)
+                   (file-exists? (string-append channel-dir "/" file)))
+               (cons name version))))
        (_ #f)))
    (string-split (or (run "guix" "package" "-L" channel-dir "-A")
                      (error "guix package -A failed"))
@@ -112,8 +117,7 @@ failure."
 (define refresh-results
   (let* ((specs (filter-map (match-lambda
                               ((name . version)
-                               (and (not (assoc name %custom-checks))
-                                    (string-append name "@" version))))
+                               (string-append name "@" version)))
                             packages))
          (out   (apply run* "guix" "refresh" "-L" channel-dir specs)))
     (when verbose? (display out) (newline))
@@ -137,17 +141,23 @@ failure."
         (else #f)))
      (string-split out #\newline))))
 
+(define (checked? name)
+  (any (match-lambda ((n _ new) (and new (string=? n name)))) refresh-results))
+
 (define custom-results
   (filter-map (match-lambda
                 ((name . version)
-                 (and=> (assoc-ref %custom-checks name)
-                        (lambda (check)
-                          (list name version
-                                (false-if-exception (check version)))))))
+                 (and (not (checked? name))
+                      (and=> (assoc-ref %custom-checks name)
+                             (lambda (check)
+                               (list name version
+                                     (false-if-exception (check version))))))))
               packages))
 
 (define results
-  (sort (append refresh-results custom-results)
+  (sort (append (filter (match-lambda ((n _ _) (not (assoc n custom-results))))
+                        refresh-results)
+                custom-results)
         (lambda (a b) (string<? (car a) (car b)))))
 
 (define (section title rows fmt)
