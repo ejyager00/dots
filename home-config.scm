@@ -126,6 +126,8 @@
                ,(local-file "dotfiles/gsfmt" #:recursive? #t))
              (".local/bin/channel-updates"
                ,(local-file "dotfiles/channel-updates.scm" #:recursive? #t))
+             (".local/bin/package-updates"
+               ,(local-file "dotfiles/package-updates.scm" #:recursive? #t))
              (".cups/lpoptions" ,(local-file "dotfiles/cups/lpoptions"))
              (".local/bin/steam-flatpak"
                ,(program-file "steam-flatpak"
