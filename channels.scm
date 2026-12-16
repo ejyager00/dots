@@ -40,7 +40,7 @@
     (name 'panther)
     (url "https://codeberg.org/gofranz/panther")
     (branch "master")
-    (commit "e0e3dd00d7f24f7f348ba814861b4e05ad7dfc19")
+    (commit "118d495b86dfab2990bb45f3db937cd1ee60d6e5")
     (introduction
       (make-channel-introduction
         "54b4056ac571611892c743b65f4c47dc298c49da"
