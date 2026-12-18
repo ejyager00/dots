@@ -68,6 +68,14 @@ failure."
   `(("codex"            . ,(github-release "openai/codex" "rust-v"))
     ("t3code"           . ,(github-release "pingdotgg/t3code" "v"))
     ("brave-origin-bin" . ,(github-release "brave/brave-browser" "v"))
+    ;; go-fetch-vendored origins: no updater can follow them.
+    ("tailscale"        . ,(github-release "tailscale/tailscale" "v"))
+    ("tailscaled"       . ,(github-release "tailscale/tailscale" "v"))
+    ("ghostty"
+     ;; Debian revision tags (1.4.0+2) map to versions like 1.4.0-2.
+     . ,(lambda (_)
+          (and=> ((github-release "dariogriffo/ghostty-debian" "") #f)
+                 (cut string-map (lambda (c) (if (char=? c #\+) #\- c)) <>))))
     ("muse-code"
      . ,(lambda (_)
           (json-field "https://api.meta.ai/muse-code/channels/muse-stable"

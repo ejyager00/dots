@@ -99,9 +99,11 @@
           %prismlauncher
           %brave-origin
           %eww
-          ;; By variable: panther (kept for tailscale) also has a "codex"
-          ;; at the same version, but only the bare binary.
-          (@ (ejyager00 packages agents) codex))
+          (@ (ejyager00 packages agents) codex)
+          ;; By variable: saayix has an older ghostty, and Guix the 2.9 shell
+          ;; keychain; a spec would silently switch if either overtook ours.
+          (@ (ejyager00 packages terminals) ghostty)
+          (@ (ejyager00 packages security) keychain))
     (specifications->packages
       (list
         ;; Browsers (brave-origin-bin: see %brave-origin above)
@@ -115,14 +117,11 @@
         "claude-code"
         "ccburn"           ; usage-limit TUI (ejyager00 channel)
 
-        ;; Coding agents (codex: see %home-packages above)
+        ;; Coding agents (codex: see top of %home-packages)
         "antigravity-cli"  ; agy (ejyager00 channel)
         "muse-code"        ; ejyager00 channel
         "herdr"            ; agent multiplexer (ejyager00 channel)
         "t3code"           ; t3 web GUI server (ejyager00 channel)
-
-        ;; Terminal emulators
-        "ghostty"
 
         ;; Version control
         "git"
@@ -133,6 +132,9 @@
         ;; Build & language toolchains
         "make"
         "node"
+        ;; Apache's own distribution, from saayix.  Guix's `maven' (still as
+        ;; of 3.9.16) dies on JDK 17+: its bundled cglib/guice trip module
+        ;; encapsulation ("java.base does not opens java.lang").
         "maven-bin"
         "glibc"
         "python"
@@ -175,7 +177,6 @@
         ;; Security & secrets
         "gnupg"
         "pinentry-qt"
-        "keychain"
         "password-store"
 
         ;; Wayland desktop (sway + niri)

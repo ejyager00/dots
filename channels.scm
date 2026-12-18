@@ -35,14 +35,4 @@
       (make-channel-introduction
         "12540f593092e9a177eb8a974a57bb4892327752"
         (openpgp-fingerprint
-          "3FFA 7335 973E 0A49 47FC  0A8C 38D5 96BE 07D3 34AB"))))
-  (channel
-    (name 'panther)
-    (url "https://codeberg.org/gofranz/panther")
-    (branch "master")
-    (commit "e8149274ba16bc7f6dd220f1061ad67ff9689a40")
-    (introduction
-      (make-channel-introduction
-        "54b4056ac571611892c743b65f4c47dc298c49da"
-        (openpgp-fingerprint
-          "A36A D41E ECC7 A871 1003  5D24 524F EB1A 9D33 C9CB")))))
+          "3FFA 7335 973E 0A49 47FC  0A8C 38D5 96BE 07D3 34AB")))))

@@ -2,14 +2,14 @@
 ;;;
 ;;; A Shepherd service for the Tailscale daemon.
 ;;;
-;;; The 'panther' channel ships a tailscale-service-type of its own, but its
-;;; shepherd service requires only 'user-processes (so tailscaled races the
-;;; network at boot), writes no log, and hands the daemon no PATH -- which
-;;; makes its ip/iptables netfilter setup fail quietly.  This one fixes all
-;;; three, and keeps daemon supervision independent of that channel's pin.
+;;; Written to replace the 'panther' channel's tailscale-service-type, whose
+;;; shepherd service required only 'user-processes (so tailscaled raced the
+;;; network at boot), wrote no log, and handed the daemon no PATH -- which
+;;; made its ip/iptables netfilter setup fail quietly.  This one fixes all
+;;; three.
 ;;;
-;;; The tailscale/tailscaled *packages* still come from panther; only the
-;;; supervision lives here.
+;;; The tailscale/tailscaled packages come from the ejyager00 channel
+;;; (ejyager00 packages networking).
 
 (define-module (roundabits services tailscale)
   #:use-module (gnu packages)
