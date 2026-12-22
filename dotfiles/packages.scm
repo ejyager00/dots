@@ -168,6 +168,7 @@
         "pandoc"
         "w3m"
         "nb"
+        "gnote"            ; rich-text notes GUI
         "anki"
         "direnv"
         "zathura"
