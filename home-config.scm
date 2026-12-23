@@ -128,6 +128,8 @@
                ,(local-file "dotfiles/channel-updates.scm" #:recursive? #t))
              (".local/bin/package-updates"
                ,(local-file "dotfiles/package-updates.scm" #:recursive? #t))
+             (".local/bin/gnote2md"
+               ,(local-file "dotfiles/gnote2md.scm" #:recursive? #t))
              (".cups/lpoptions" ,(local-file "dotfiles/cups/lpoptions"))
              (".local/bin/steam-flatpak"
                ,(program-file "steam-flatpak"
