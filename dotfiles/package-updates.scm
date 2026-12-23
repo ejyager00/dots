@@ -84,7 +84,7 @@ failure."
      ;; The manifest's "version" lacks the build id; the URL has both.
      . ,(lambda (_)
           (and=> (json-field
-                  "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64_musl.json"
+                  "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
                   ".url")
                  (lambda (url)
                    (and=> (string-match "/antigravity-cli/([^/]+)/" url)
