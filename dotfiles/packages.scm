@@ -235,5 +235,8 @@
         ;; Flatpak
         "flatpak"
 
+        ;; Games (prismlauncher: see %prismlauncher above)
+        "hoi4-game-tracker" ; HOI4 run tracker (ejyager00 channel)
+
         ;; Desktop widgets (eww: see %eww above)
         "fastfetch"))))
