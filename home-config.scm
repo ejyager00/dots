@@ -233,6 +233,27 @@
                              args))))
               (stop #~(make-kill-destructor))
               (respawn? #t))))
+        ;;; Fontconfig invalidates its cache by directory mtime, which is
+        ;;; constant for store-backed profile dirs.  Guix Home reruns fc-cache
+        ;;; on font changes, but only for its own fontconfig's cache format;
+        ;;; caches written by a bundled fontconfig (Brave/Chromium, flatpaks)
+        ;;; keep naming fonts that are gone.  Brave then can't load its UI font
+        ;;; and draws menu/bookmark/tab text too high.  Drop every version's
+        ;;; cache; each fontconfig rebuilds its own on demand.
+        (simple-service
+          'purge-fontconfig-caches
+          home-activation-service-type
+          #~(let ((dir (string-append
+                         (or (getenv "XDG_CACHE_HOME")
+                             (string-append (getenv "HOME") "/.cache"))
+                         "/fontconfig")))
+              (for-each
+                (lambda (file)
+                  (false-if-exception
+                    (delete-file (string-append dir "/" file))))
+                (or ((@ (ice-9 ftw) scandir) dir
+                     (lambda (file) (string-contains file ".cache-")))
+                    '()))))
         ;;; ssh-support? must stay #f.
         (service
           home-gpg-agent-service-type
