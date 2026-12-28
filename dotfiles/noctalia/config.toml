@@ -60,3 +60,28 @@ shortcut = "4"
 action = "shutdown"
 shortcut = "5"
 variant = "destructive"
+
+# The t3-server plugin is installed by Guix Home into noctalia's "local"
+# plugin source; it toggles the t3 Shepherd user service.
+[plugins]
+enabled = ["ejyager00/t3-server"]
+
+[widget.t3]
+type = "ejyager00/t3-server:toggle"
+
+# Declaring a lane replaces it, so this is the default `end` plus t3.
+[bar.default]
+end = [
+    "media",
+    "tray",
+    "t3",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "control-center",
+    "session",
+]

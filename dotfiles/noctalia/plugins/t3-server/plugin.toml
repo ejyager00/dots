@@ -1,0 +1,12 @@
+id           = "ejyager00/t3-server"
+name         = "T3 server"
+version      = "1.0.0"
+plugin_api   = 62   # ui.image colorize
+author       = "ejyager00"
+icon         = "server"
+description  = "Start and stop the t3 Shepherd user service from the bar."
+dependencies = ["shepherd", "t3code"]
+
+[[widget]]
+id    = "toggle"
+entry = "widget.luau"

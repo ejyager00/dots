@@ -165,7 +165,11 @@
                ,(local-file "dotfiles/gtk/4.0-settings.ini"))))
         (service
           home-xdg-data-files-service-type
-          `(("applications/anki.desktop" ,%anki-desktop)))
+          `(("applications/anki.desktop" ,%anki-desktop)
+             ;; Noctalia's built-in "local" plugin source.
+             ("noctalia/plugins/t3-server"
+               ,(local-file "dotfiles/noctalia/plugins/t3-server"
+                            #:recursive? #t))))
         (simple-service
           'my-env
           home-environment-variables-service-type
@@ -233,6 +237,26 @@
                              args))))
               (stop #~(make-kill-destructor))
               (respawn? #t))))
+        ;;; T3 Code web server, toggled from noctalia's bar (the t3-server
+        ;;; plugin).  The port is pinned because `tailscale serve' proxies to
+        ;;; it.  Agents run as children and find their CLIs on Shepherd's PATH.
+        (simple-service
+          't3
+          home-shepherd-service-type
+          (list
+            (shepherd-service
+              (provision '(t3))
+              (documentation "Run the T3 Code server on 127.0.0.1:3773.")
+              (modules '((shepherd support)))   ;for '%user-log-dir'
+              (auto-start? #f)
+              (respawn? #f)
+              (start
+                #~(make-forkexec-constructor
+                    (list #$(bin "t3code" "t3") "serve"
+                          "--host" "127.0.0.1" "--port" "3773")
+                    #:directory (getenv "HOME")
+                    #:log-file (string-append %user-log-dir "/t3.log")))
+              (stop #~(make-kill-destructor)))))
         ;;; Fontconfig invalidates its cache by directory mtime, which is
         ;;; constant for store-backed profile dirs.  Guix Home reruns fc-cache
         ;;; on font changes, but only for its own fontconfig's cache format;
