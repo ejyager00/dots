@@ -71,6 +71,7 @@ failure."
     ;; go-fetch-vendored origins: no updater can follow them.
     ("tailscale"        . ,(github-release "tailscale/tailscale" "v"))
     ("tailscaled"       . ,(github-release "tailscale/tailscale" "v"))
+    ("opentofu"         . ,(github-release "opentofu/opentofu" "v"))
     ("ghostty"
      ;; Debian revision tags (1.4.0+2) map to versions like 1.4.0-2.
      . ,(lambda (_)
