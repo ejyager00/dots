@@ -150,6 +150,7 @@
         "linux-libre-headers@6.12.17"
         "zig"
         "just"
+        "opentofu"         ; tofu (ejyager00 channel)
         "sqlite"
 
         ;; CLI utilities
