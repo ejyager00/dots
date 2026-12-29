@@ -180,6 +180,7 @@
         "gnupg"
         "pinentry-qt"
         "password-store"
+        "openssl"
 
         ;; Wayland desktop (sway + niri)
         "porter"           ; greeter + locker (ejyager00 channel)
