@@ -36,7 +36,13 @@
   (host-name "roundabits")
 
   (kernel linux)
-  (kernel-arguments (append '("sysrq_always_enabled=1" "loglevel=8" "ignore_loglevel") %default-kernel-arguments))
+  (kernel-arguments
+    (append
+      ;; Disable GFXOFF (clear bit 0x8000 from default 0xfff7bfff) to work
+      ;; around recurring Navi 21 SDMA 5.2 / GFX ring timeouts.
+      '("sysrq_always_enabled=1" "loglevel=8" "ignore_loglevel"
+        "amdgpu.ppfeaturemask=0xfff73fff")
+      %default-kernel-arguments))
   (initrd microcode-initrd)
   (firmware (list linux-firmware))
 
