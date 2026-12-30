@@ -114,6 +114,8 @@
               'steam-devices
               (specification->package "steam-devices-udev-rules"))
         (service tailscale-service-type)
+        ;; bluetoothd; provides org.bluez for noctalia's bluetooth toggle.
+        (service bluetooth-service-type)
         ;; Arm Wake-on-LAN (magic packet) on the onboard RTL8125 each boot;
         ;; r8169 keeps it across a clean shutdown but not across boots.
         ;; Also needs ErP disabled + Wake on LAN enabled in the BIOS.
