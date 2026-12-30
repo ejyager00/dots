@@ -163,6 +163,7 @@
         "ncurses"
         "btop"
         "radeontop"
+        "tree"
 
         ;; Documents & notes
         "glow"
